@@ -9,13 +9,13 @@
 Summary:	Disk Management Service
 Summary(pl.UTF-8):	Usługa zarządzania dyskami
 Name:		udisks2
-Version:	2.11.2
+Version:	2.12.0
 Release:	1
 License:	GPL v2+
 Group:		Libraries
 #Source0Download: https://github.com/storaged-project/udisks/releases
 Source0:	https://github.com/storaged-project/udisks/releases/download/udisks-%{version}/udisks-%{version}.tar.bz2
-# Source0-md5:	9e8e8c7f43257bc501b4896f43db9eb8
+# Source0-md5:	e0a7a2e5fe4d1ba5aff2e0dd6b05c8f4
 Patch0:		automake-1.12.patch
 Patch1:		%{name}-housekeeping_interval.patch
 Patch2:		%{name}-iscsi.patch
@@ -29,17 +29,17 @@ BuildRequires:	glib2-devel >= 1:2.68
 BuildRequires:	gobject-introspection-devel >= 0.6.2
 BuildRequires:	gtk-doc >= 1.3
 BuildRequires:	libblkid-devel
-BuildRequires:	libblockdev-devel >= 3.4
-BuildRequires:	libblockdev-btrfs-devel >= 3.4
-BuildRequires:	libblockdev-crypto-devel >= 3.4
-BuildRequires:	libblockdev-fs-devel >= 3.4
-BuildRequires:	libblockdev-loop-devel >= 3.4
-BuildRequires:	libblockdev-lvm-devel >= 3.4
-BuildRequires:	libblockdev-mdraid-devel >= 3.4
-BuildRequires:	libblockdev-nvme-devel >= 3.4
-BuildRequires:	libblockdev-part-devel >= 3.4
-BuildRequires:	libblockdev-smart-devel >= 3.4
-BuildRequires:	libblockdev-swap-devel >= 3.4
+BuildRequires:	libblockdev-devel >= 3.5
+BuildRequires:	libblockdev-btrfs-devel >= 3.5
+BuildRequires:	libblockdev-crypto-devel >= 3.5
+BuildRequires:	libblockdev-fs-devel >= 3.5
+BuildRequires:	libblockdev-loop-devel >= 3.5
+BuildRequires:	libblockdev-lvm-devel >= 3.5
+BuildRequires:	libblockdev-mdraid-devel >= 3.5
+BuildRequires:	libblockdev-nvme-devel >= 3.5
+BuildRequires:	libblockdev-part-devel >= 3.5
+BuildRequires:	libblockdev-smart-devel >= 3.5
+BuildRequires:	libblockdev-swap-devel >= 3.5
 %{?with_libstoragemgmt:BuildRequires:	libconfig-devel >= 1.3.2}
 BuildRequires:	libmount-devel >= 2.30
 %{?with_libstoragemgmt:BuildRequires:	libstoragemgmt-devel >= 1.3.0}
@@ -57,15 +57,15 @@ BuildRequires:	rpmbuild(macros) >= 1.752
 BuildRequires:	udev-glib-devel >= 1:165
 %{?with_elogind:BuildConflicts:	systemd-devel}
 Requires:	%{name}-libs = %{version}-%{release}
-Requires:	libblockdev >= 3.4
-Requires:	libblockdev-crypto >= 3.4
-Requires:	libblockdev-fs >= 3.4
-Requires:	libblockdev-loop >= 3.4
-Requires:	libblockdev-mdraid >= 3.4
-Requires:	libblockdev-nvme >= 3.4
-Requires:	libblockdev-part >= 3.4
-Requires:	libblockdev-smart >= 3.4
-Requires:	libblockdev-swap >= 3.4
+Requires:	libblockdev >= 3.5
+Requires:	libblockdev-crypto >= 3.5
+Requires:	libblockdev-fs >= 3.5
+Requires:	libblockdev-loop >= 3.5
+Requires:	libblockdev-mdraid >= 3.5
+Requires:	libblockdev-nvme >= 3.5
+Requires:	libblockdev-part >= 3.5
+Requires:	libblockdev-smart >= 3.5
+Requires:	libblockdev-swap >= 3.5
 Requires:	libmount >= 2.30
 Requires:	polkit >= 0.102
 Requires:	systemd-units >= 44
@@ -105,7 +105,7 @@ Summary:	BTRFS support module for udisks2
 Summary(pl.UTF-8):	Moduł obsługi BTRFS dla udisks2
 Group:		Libraries
 Requires:	%{name} = %{version}-%{release}
-Requires:	libblockdev-btrfs >= 3.4
+Requires:	libblockdev-btrfs >= 3.5
 
 %description module-btrfs
 BTRFS support module for udisks2.
@@ -145,7 +145,7 @@ Summary:	LVM2 support module for udisks2
 Summary(pl.UTF-8):	Moduł obsługi LVM2 dla udisks2
 Group:		Libraries
 Requires:	%{name} = %{version}-%{release}
-Requires:	libblockdev-lvm >= 3.4
+Requires:	libblockdev-lvm >= 3.5
 
 %description module-lvm2
 LVM2 support module for udisks2.
