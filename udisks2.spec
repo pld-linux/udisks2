@@ -41,6 +41,7 @@ BuildRequires:	libblockdev-part-devel >= 3.5
 BuildRequires:	libblockdev-smart-devel >= 3.5
 BuildRequires:	libblockdev-swap-devel >= 3.5
 %{?with_libstoragemgmt:BuildRequires:	libconfig-devel >= 1.3.2}
+BuildRequires:	libgudev-devel >= 165
 BuildRequires:	libmount-devel >= 2.30
 %{?with_libstoragemgmt:BuildRequires:	libstoragemgmt-devel >= 1.3.0}
 BuildRequires:	libtool >= 2:2
@@ -54,23 +55,22 @@ BuildRequires:	rpmbuild(macros) >= 1.752
 %{!?with_elogind:BuildRequires:	systemd-devel >= 1:209}
 # when available in PLD
 #BuildRequires:	udev-devel >= 1:257
-BuildRequires:	udev-glib-devel >= 1:165
 %{?with_elogind:BuildConflicts:	systemd-devel}
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	libblockdev >= 3.5
-Requires:	libblockdev-crypto >= 3.5
-Requires:	libblockdev-fs >= 3.5
-Requires:	libblockdev-loop >= 3.5
-Requires:	libblockdev-mdraid >= 3.5
-Requires:	libblockdev-nvme >= 3.5
-Requires:	libblockdev-part >= 3.5
-Requires:	libblockdev-smart >= 3.5
-Requires:	libblockdev-swap >= 3.5
-Requires:	libmount >= 2.30
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	libblockdev%{?_isa} >= 3.5
+Requires:	libblockdev-crypto%{?_isa} >= 3.5
+Requires:	libblockdev-fs%{?_isa} >= 3.5
+Requires:	libblockdev-loop%{?_isa} >= 3.5
+Requires:	libblockdev-mdraid%{?_isa} >= 3.5
+Requires:	libblockdev-nvme%{?_isa} >= 3.5
+Requires:	libblockdev-part%{?_isa} >= 3.5
+Requires:	libblockdev-smart%{?_isa} >= 3.5
+Requires:	libblockdev-swap%{?_isa} >= 3.5
+Requires:	libgudev%{?_isa} >= 165
+Requires:	libmount%{?_isa} >= 2.30
 Requires:	polkit >= 0.102
 Requires:	systemd-units >= 44
 Requires:	udev-core >= 1:147
-Requires:	udev-glib >= 1:165
 Suggests:	acl
 Suggests:	cryptsetup-luks
 Suggests:	dosfstools
@@ -104,8 +104,8 @@ pakiet jest przeznaczony dla udisks z serii 2.x.
 Summary:	BTRFS support module for udisks2
 Summary(pl.UTF-8):	Moduł obsługi BTRFS dla udisks2
 Group:		Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libblockdev-btrfs >= 3.5
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libblockdev-btrfs%{?_isa} >= 3.5
 
 %description module-btrfs
 BTRFS support module for udisks2.
@@ -117,8 +117,8 @@ Moduł obsługi BTRFS dla udisks2.
 Summary:	iSCSI support module for udisks2
 Summary(pl.UTF-8):	Moduł obsługi iSCSI dla udisks2
 Group:		Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	open-iscsi >= 2.1.4
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	open-iscsi%{?_isa} >= 2.1.4
 
 %description module-iscsi
 iSCSI support module for udisks2.
@@ -130,8 +130,8 @@ Moduł obsługi iSCSI dla udisks2.
 Summary:	LibStorageMgmt support module for udisks2
 Summary(pl.UTF-8):	Moduł obsługi LibStorageMgmt dla udisks2
 Group:		Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libconfig >= 1.3.2
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libconfig%{?_isa} >= 1.3.2
 Requires:	libstoragemgmt-daemon >= 1.3.0
 
 %description module-lsm
@@ -144,8 +144,8 @@ Moduł obsługi LibStorageMgmt dla udisks2.
 Summary:	LVM2 support module for udisks2
 Summary(pl.UTF-8):	Moduł obsługi LVM2 dla udisks2
 Group:		Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libblockdev-lvm >= 3.5
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libblockdev-lvm%{?_isa} >= 3.5
 
 %description module-lvm2
 LVM2 support module for udisks2.
@@ -158,7 +158,7 @@ Summary:	udisks2 library
 Summary(pl.UTF-8):	Biblioteka udisks2
 License:	LGPL v2+
 Group:		Libraries
-Requires:	glib2 >= 1:2.68
+Requires:	glib2%{?_isa} >= 1:2.68
 
 %description libs
 This package contains udisks2 library, which provides access to the
@@ -173,8 +173,8 @@ Summary:	Header files for udisks2 library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki udisks2
 License:	LGPL v2+
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.68
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.68
 
 %description devel
 Header files for udisks2 library.
@@ -186,7 +186,7 @@ Pliki nagłówkowe biblioteki udisks2.
 Summary:	Static udisks2 library
 Summary(pl.UTF-8):	Statyczna biblioteka udisks2
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static udisks2 library.
@@ -307,20 +307,20 @@ rm -rf $RPM_BUILD_ROOT
 
 %files module-btrfs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/udisks2/modules/libudisks2_btrfs.so
+%{_libdir}/udisks2/modules/libudisks2_btrfs.so
 %{_datadir}/polkit-1/actions/org.freedesktop.UDisks2.btrfs.policy
 
 %if %{with iscsi}
 %files module-iscsi
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/udisks2/modules/libudisks2_iscsi.so
+%{_libdir}/udisks2/modules/libudisks2_iscsi.so
 %{_datadir}/polkit-1/actions/org.freedesktop.UDisks2.iscsi.policy
 %endif
 
 %if %{with libstoragemgmt}
 %files module-lsm
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/udisks2/modules/libudisks2_lsm.so
+%{_libdir}/udisks2/modules/libudisks2_lsm.so
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/udisks2/modules.conf.d/udisks2_lsm.conf
 %{_datadir}/polkit-1/actions/org.freedesktop.UDisks2.lsm.policy
 %{_mandir}/man5/udisks2_lsm.conf.5*
@@ -328,18 +328,18 @@ rm -rf $RPM_BUILD_ROOT
 
 %files module-lvm2
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/udisks2/modules/libudisks2_lvm2.so
+%{_libdir}/udisks2/modules/libudisks2_lvm2.so
 %{_datadir}/polkit-1/actions/org.freedesktop.UDisks2.lvm2.policy
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libudisks2.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libudisks2.so.0
+%{_libdir}/libudisks2.so.*.*.*
+%ghost %{_libdir}/libudisks2.so.0
 %{_libdir}/girepository-1.0/UDisks-2.0.typelib
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libudisks2.so
+%{_libdir}/libudisks2.so
 %{_datadir}/gir-1.0/UDisks-2.0.gir
 %{_includedir}/udisks2
 %{_pkgconfigdir}/udisks2.pc
